@@ -210,7 +210,7 @@
 
         <div class="grid-2">
           <div class="card">
-            <div class="card-title">블로그 조회수 <span class="badge">12/1 확정</span></div>
+            <div class="card-title">블로그 조회수 <span class="badge" id="blogViewsBadge">12/02 확정</span></div>
             <div class="big-num" id="ovBlogViews">-</div>
             <div class="sub" id="ovBlogSub">-</div>
           </div>
@@ -332,6 +332,8 @@
       document.getElementById('ovBlogSub').textContent = `방문자 ${fmt(b.visitors)} · 검색 ${b.searchRatio}% · 홈판 ${b.homefeedRatio}%`;
 
       const t = d.channels.threads;
+      if (b.latestDate) document.getElementById('blogViewsBadge').textContent = String(b.latestDate).split('·')[0].trim();
+
       document.getElementById('ovThreadFol').textContent = fmt(t.followers) + '명';
       document.getElementById('ovThreadSub').textContent = `30일 조회 ${(t.views30d/10000).toFixed(0)}만회 · 미확인 DM ${t.unreadDm}개`;
 
